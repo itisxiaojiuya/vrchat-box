@@ -55,6 +55,15 @@
 
 有 bug 或者想加功能，开 Issue 或者评论区说，看到会回。
 
+## 历史版本
+
+每个版本都保留了独立的发行版，喜欢哪个装哪个。
+
+| 版本 | 主要变化 |
+|---|---|
+| [v1.2.2](https://gitee.com/xiao-jiu-ya/vrchat-toolbox/releases/tag/v1.2.2) | 设置里的下拉重做 |
+| [v1.1.4](https://gitee.com/xiao-jiu-ya/vrchat-toolbox/releases/tag/v1.1.4) | 更新检查走 Gitee |
+
 ## 许可
 
 MIT
