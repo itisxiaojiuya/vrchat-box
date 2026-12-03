@@ -1,37 +1,60 @@
-# vrchat-toolbox
+# VRChat 工具箱
 
-#### 介绍
-看到的是lele（不接受反驳）
+自己写的一个 Windows 小工具，管 VRChat 改模的工程和素材，顺带做点日常辅助。
 
-#### 软件架构
-软件架构说明
+界面用 WebView2 渲染，后端是 Python，打包成单文件 exe，不用装环境。
 
+## 下载
 
-#### 安装教程
+到 [发行版](https://gitee.com/xiao-jiu-ya/vrchat-toolbox/releases) 页面下载：
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- **VRChatToolbox_Setup_xxx.exe**：安装版，会创建桌面和开始菜单快捷方式，能从「应用和功能」卸载
+- **VRChatToolbox_Portable_xxx.exe**：绿色版，双击直接用，不写注册表
 
-#### 使用说明
+> 没有数字签名，Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 有什么
 
-#### 参与贡献
+**首页**：打开先看方块导航，点一下进模块。
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+**项目**：扫 Unity 工程，显示大小、最近改动、Unity 版本、材质数；双击用正确参数打开工程，中文路径也不出问题；显示哪个桥接端口在监听。
 
+**上传前自检**：检查 Unity 版本、目录完整性、Library 是否存在、材质贴图统计、有没有超大文件。
 
-#### 特技
+**素材库**：扫描 `.unitypackage`，抽缩略图，读包里的贴图 / 材质 / Prefab 数量，自动分类，能收藏、打标签、建套装、写备注、拼音搜索、导出 CSV、一键导入工程。
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+**VRChat 小工具**：OSC 往聊天框发消息，状态轮播（支持 `{时间}` `{CPU使用率}` `{GPU温度}` `{心率}` 变量），翻译，收藏管理，定时关机。
+
+**B站视频解析**：贴链接、短链、BV、av、直播间都能解析，出标题、UP 主、封面、时长、分P。
+
+**设备**：蓝牙心率、手机心率推送、SteamVR 追踪器状态、灯塔信息。
+
+**其他**：日夜主题、毛玻璃和液态玻璃效果、启动动画自定义、性能悬浮窗。
+
+## 系统要求
+
+- Windows 10 / 11
+- WebView2 运行时（Win11 自带，Win10 可能要先装）
+- Unity 2022.3.22f1（改模用，没有的话首次启动会提示）
+
+## 已知限制
+
+- 没有真实 FPS 数值（要读渲染管线，没做）
+- 翻译走免费接口，每天约 5000 字符，量大会失败
+- 灯塔只能看信息，开关机需要厂商私有协议
+- 抖音、快手解析没做
+- 素材包内预览图通常只有 128×128，没封面图的会有点糊
+
+## 关于更新
+
+程序里的「检查」会读本仓库的 `version.json`，国内直连，不需要任何加速工具。
+
+「支持作者」暂未开放。
+
+## 反馈
+
+有 bug 或者想加功能，开 Issue 或者评论区说，看到会回。
+
+## 许可
+
+MIT
