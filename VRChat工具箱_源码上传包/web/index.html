@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>VRChat 工具箱</title>
+<link rel="stylesheet" href="style.css?v=1796281023">
+</head>
+<body>
+<!-- 启动动画 -->
+<div id="splash">
+  <div class="splash-grid"></div>
+  <video id="splashVideo" class="splash-video" muted playsinline style="display:none"></video>
+  <div class="splash-core">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+    <div class="core-dot"><img src="logo.png" alt=""></div>
+  </div>
+  <div class="splash-title">AVATAR FORGE</div>
+  <div class="splash-sub">VRChat 工具箱</div>
+  <div class="splash-progress"><div class="bar"></div></div>
+  <div class="splash-log" id="splashLog">初始化内核…</div>
+  <div class="scanline"></div>
+</div>
+
+<div class="app">
+  <!-- 侧栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><img src="logo.png" alt=""></div>
+      <div class="brand-text">
+        <div class="brand-title">VRChat 工具箱</div>
+        <div class="brand-sub">Avatar Forge</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-page="home">
+        <span class="ico">⌂</span> 首页
+      </button>
+      <button class="nav-item" data-page="projects">
+        <span class="ico">▤</span> 项目
+      </button>
+      <button class="nav-item" data-page="check">
+        <span class="ico">✓</span> 上传前自检
+      </button>
+      <button class="nav-item" data-page="assets">
+        <span class="ico">⌕</span> 素材库
+      </button>
+      <button class="nav-item" data-page="vrchat">
+        <span class="ico">◉</span> VRChat 小工具
+      </button>
+      <button class="nav-item" data-page="bili">
+        <span class="ico">▶</span> B站视频解析
+      </button>
+      <button class="nav-item" data-page="devices">
+        <span class="ico">⌁</span> 设备
+      </button>
+      <button class="nav-item" data-page="booth">
+        <span class="ico">◈</span> Booth 搜索
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <button class="ghost-btn" id="btnSponsor">支持作者</button>
+      <button class="ghost-btn" id="btnTheme">切换日间/夜间</button>
+      <button class="ghost-btn" id="btnSettings">设置</button>
+      <button class="ghost-btn" id="btnChangelog">公告</button>
+      <button class="ghost-btn" id="btnUpdate">更新</button>
+      <button class="ghost-btn" id="btnRefresh">刷新项目</button>
+      <div class="hint">双击工程 = 启动 Unity</div>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <main class="main">
+
+    <!-- 首页 -->
+    <section class="page active" id="page-home">
+      <header class="page-head">
+        <div>
+          <h1>工具箱</h1>
+          <p class="sub">要干啥点啥</p>
+        </div>
+      </header>
+      <div class="home-grid">
+        <div class="tile" data-go="projects">
+          <div class="tile-ico">▤</div>
+          <div class="tile-title">项目</div>
+          <div class="tile-desc">开工程、看桥接端口</div>
+        </div>
+        <div class="tile" data-go="assets">
+          <div class="tile-ico">⌕</div>
+          <div class="tile-title">素材库</div>
+          <div class="tile-desc">找素材，看缩略图</div>
+        </div>
+        <div class="tile" data-go="check">
+          <div class="tile-ico">✓</div>
+          <div class="tile-title">上传前自检</div>
+          <div class="tile-desc">上传前先扫一眼</div>
+        </div>
+        <div class="tile" data-go="vrchat">
+          <div class="tile-ico">◉</div>
+          <div class="tile-title">VRChat 小工具</div>
+          <div class="tile-desc">游戏里发消息、挂状态</div>
+        </div>
+        <div class="tile" data-go="bili">
+          <div class="tile-ico">▶</div>
+          <div class="tile-title">B站视频解析</div>
+          <div class="tile-desc">贴个链接看看是啥</div>
+        </div>
+        <div class="tile" data-go="devices">
+          <div class="tile-ico">⌁</div>
+          <div class="tile-title">设备</div>
+          <div class="tile-desc">手表、追踪器、灯塔</div>
+        </div>
+        <div class="tile" data-go="booth">
+          <div class="tile-ico">◈</div>
+          <div class="tile-title">Booth 搜索</div>
+          <div class="tile-desc">找适配的衣服道具</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目页 -->
+    <section class="page" id="page-projects">
+      <header class="page-head">
+        <div>
+          <h1>项目</h1>
+          <p class="sub">工程的都在这里，双击就开</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnOpenDir">打开目录</button>
+          <button class="btn" id="btnOverlay">性能窗</button>
+          <button class="btn primary" id="btnLaunch">启动 Unity</button>
+        </div>
+      </header>
+
+      <div class="card table-card">
+        <div class="table-head">
+          <span>工程</span><span>大小</span><span>最近改动</span>
+          <span>Library</span><span>Unity 版本</span><span>材质</span>
+        </div>
+        <div class="table-body" id="projectList">
+          <div class="empty">正在扫描…</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">桥接端口</div>
+        <div class="ports" id="ports"></div>
+      </div>
+    </section>
+
+    <!-- 自检页 -->
+    <section class="page" id="page-check">
+      <header class="page-head">
+        <div>
+          <h1>上传前自检</h1>
+          <p class="sub">不打开 Unity 也能先瞅一眼</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnCheck">开始检查</button>
+        </div>
+      </header>
+      <div class="card">
+        <pre class="check-out" id="checkOut">先在「项目」页选一个工程，再点开始检查。</pre>
+      </div>
+    </section>
+
+    <!-- 素材页 -->
+    <section class="page" id="page-assets">
+      <header class="page-head">
+        <div>
+          <h1>素材库</h1>
+          <p class="sub">展开看缩略图，顺手统计一下</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnExport">导出清单</button>
+          <button class="btn" id="btnScanForce">重新扫描</button>
+          <button class="btn primary" id="btnScanLib">扫描素材</button>
+        </div>
+      </header>
+      <div class="searchbar">
+        <input id="libKw" placeholder="搜索素材名…">
+        <span class="count" id="libCount"></span>
+      </div>
+      <div class="chips" id="libChips"></div>
+      <div class="vault">
+        <div class="grid" id="libGrid"><div class="empty">点右上角「扫描素材」开始建库</div></div>
+        <aside class="detail" id="libDetail"><div class="empty">选中一个素材查看详情</div></aside>
+      </div>
+    </section>
+
+
+    <!-- VRChat OSC 页 -->
+    <section class="page" id="page-vrchat">
+      <header class="page-head">
+        <div>
+          <h1>VRChat 小工具</h1>
+          <p class="sub">游戏里得开着 OSC，不然发不出去</p>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="card-title">消息发送</div>
+        <textarea class="note-input" id="oscMsg" placeholder="要发到 VRChat 聊天框的内容（上限 144 字）"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <select class="cat-select" id="oscTrans" style="width:130px;flex:0 0 130px;margin:0">
+            <option value="">不翻译</option>
+            <option value="en">翻成英文</option>
+            <option value="ja">翻成日文</option>
+            <option value="zh">翻成中文</option>
+          </select>
+          <button class="btn primary" id="btnOscSend">发送到聊天框</button>
+          <button class="btn" id="btnOscTyping">打字中…（5 秒）</button>
+          <span class="count" id="oscStatus"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">状态轮播（每行一条，自动替换变量）</div>
+        <textarea class="note-input" id="rotTpl" style="min-height:90px">{时间} · GPU {GPU使用率}% {GPU温度}°C · CPU {CPU使用率}%</textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="count">间隔</span>
+          <input id="rotInterval" value="15" style="width:70px;flex:0 0 70px">
+          <span class="count">秒</span>
+          <button class="btn primary" id="btnRotStart">开始轮播</button>
+          <button class="btn" id="btnRotStop">停止</button>
+          <span class="count" id="rotStatus"></span>
+        </div>
+        <div class="chips" style="margin-top:10px" id="varChips"></div>
+      </div>
+
+
+      <div class="card">
+        <div class="card-title">我的收藏（模型 / 世界，本程序自己存，不依赖 Axis）</div>
+        <div class="searchbar" style="margin-bottom:8px">
+          <input id="favInput" placeholder="粘贴 avtr_xxx / wrld_xxx 或 vrchat.com 链接">
+          <button class="btn primary" id="btnFavAdd">添加</button>
+          <button class="btn" id="btnFavImport">从 Axis 导入</button>
+          <button class="btn" id="btnFavImportVrcx">从 VRCX 导入</button>
+        </div>
+        <div class="list" id="favList" style="max-height:200px;overflow:auto"><div class="empty">还没有收藏</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">定时关机</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="shutdownMin" value="30" style="width:80px;flex:0 0 80px">
+          <span class="count">分钟后关机</span>
+          <button class="btn primary" id="btnShutdown">开始</button>
+          <button class="btn" id="btnShutdownCancel">取消</button>
+          <span class="count" id="shutdownStatus"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">玩家进出 / 世界记录（读 VRChat 最新日志）</div>
+        <div style="margin-bottom:8px"><button class="btn" id="btnVrLog">刷新日志</button></div>
+        <div class="list" id="vrLogList" style="max-height:220px;overflow:auto"><div class="empty">点刷新读取</div></div>
+      </div>
+    </section>
+
+
+
+    <!-- B站解析 -->
+    <section class="page" id="page-bili">
+      <header class="page-head">
+        <div>
+          <h1>B站视频解析</h1>
+          <p class="sub">链接、BV、av、直播间都能贴</p>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="searchbar" style="margin-bottom:8px">
+          <input id="biliInput" placeholder="https://www.bilibili.com/video/BV... 或 b23.tv/xxx 或 av170001">
+          <button class="btn primary" id="btnBiliParse">解析</button>
+        </div>
+        <div class="count" id="biliStatus">支持：视频链接、短链、BV、av、直播间</div>
+      </div>
+
+      <div class="card hidden" id="biliResult">
+        <div class="bili-row">
+          <img id="biliCover" class="bili-cover" alt="">
+          <div class="bili-info">
+            <div class="bili-title" id="biliTitle"></div>
+            <div class="kv" style="margin-top:10px">
+              <span class="k">UP 主</span><span class="v" id="biliOwner"></span>
+              <span class="k">时长</span><span class="v" id="biliDur"></span>
+              <span class="k">数据</span><span class="v" id="biliStat"></span>
+              <span class="k">简介</span><span class="v" id="biliDesc"></span>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button class="btn" id="btnBiliCopy">复制标题</button>
+              <button class="btn" id="btnBiliCopyLink">复制链接</button>
+              <button class="btn" id="btnBiliOpen">打开视频</button>
+              <button class="btn" id="btnBiliUp">UP 主主页</button>
+              <select class="cat-select hidden" id="biliPages" style="width:230px;margin:0"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 设备页 -->
+    <section class="page" id="page-devices">
+      <header class="page-head">
+        <div>
+          <h1>设备</h1>
+          <p class="sub">手表要开心率广播，追踪器要 SteamVR 开着</p>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="card-title">心率 · 蓝牙手表/手环</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn primary" id="btnHrStart">开始连接</button>
+          <button class="btn" id="btnHrStop">停止</button>
+          <span class="bpm" id="hrBpm">--</span>
+          <span class="count" id="hrStatus">未连接</span>
+        </div>
+        <div class="count" style="margin-top:8px">需要手表开启「心率广播」，然后在附近</div>
+      </div>
+
+
+      <div class="card" id="hrBridgeCard">
+        <div class="card-title">手机心率推送</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn primary" id="btnBridgeStart">启动接收</button>
+          <button class="btn" id="btnBridgeStop">停止</button>
+          <span class="bpm" id="bridgeBpm">--</span>
+          <span class="count" id="bridgeStatus">未启动</span>
+        </div>
+        <div class="count" id="bridgeAddr" style="margin-top:10px"></div>
+        <div class="count" style="margin-top:6px">
+          手机端这样推：GET http://本机IP:8765/hr?bpm=75  或 POST /hr {"bpm":75}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">追踪器 · SteamVR</div>
+        <div style="margin-bottom:8px"><button class="btn" id="btnDevRefresh">刷新设备</button></div>
+        <div class="list" id="devList" style="max-height:200px;overflow:auto"><div class="empty">点刷新</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">灯塔 · 基站信息（只读）</div>
+        <div style="margin-bottom:8px">
+          <button class="btn" id="btnLhRefresh">刷新</button>
+          <button class="btn" id="btnLhConsole">打开 SteamVR 控制台</button>
+        </div>
+        <div class="list" id="lhList" style="max-height:160px;overflow:auto"><div class="empty">点刷新</div></div>
+      </div>
+    </section>
+
+    <!-- Booth 页 -->
+    <section class="page" id="page-booth">
+      <header class="page-head">
+        <div>
+          <h1>Booth 搜索</h1>
+          <p class="sub">去看看这身衣服都有谁的适配</p>
+        </div>
+      </header>
+      <div class="searchbar">
+        <input id="boothKw" placeholder="搜索词，如 輝夜 Kaguya">
+        <button class="btn" id="btnUseModel">用选中工程的素体名</button>
+        <button class="btn primary" id="btnBoothSearch">搜索 Booth</button>
+        <button class="btn" id="btnAxisFav">导入 Axis 收藏</button>
+      </div>
+      <div class="card list-card">
+        <div class="list" id="boothList"><div class="empty">搜索结果会显示在这里，双击打开</div></div>
+      </div>
+    </section>
+
+    <footer class="statusbar"><span id="status">就绪</span></footer>
+  </main>
+</div>
+
+
+
+<div id="unityModal" class="modal hidden">
+  <div class="modal-box" style="width:520px">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">没找到 Unity 2022.3.22f1</div>
+        <div class="modal-sub">改模和上传都用这个版本</div>
+      </div>
+      <button class="btn" id="btnUnitySkip">稍后</button>
+    </div>
+    <div class="modal-body">
+      <div class="count" style="line-height:1.9">
+        本机没检测到 Unity 2022.3.22f1。<br>
+        如果装过但路径不一样，可以手动指定 Unity.exe；<br>
+        没有的话，去 Unity 官方存档页下载这个版本。
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="btnUnityPick">手动指定 Unity.exe</button>
+      <button class="btn primary" id="btnUnityDownload">去官网下载</button>
+    </div>
+  </div>
+</div>
+<div id="updateModal" class="modal hidden">
+  <div class="modal-box" style="width:540px">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">检查更新</div>
+        <div class="modal-sub" id="upVersion"></div>
+      </div>
+      <button class="btn" id="btnCloseUp">关闭</button>
+    </div>
+    <div class="modal-body">
+      <div id="upResult" class="count">点下面的「检查」看看有没有新版本</div>
+      <div id="upConfig">
+      <div class="set-field">
+        <span class="count">GitHub 仓库</span>
+        <input id="upRepo" placeholder="用户名/仓库名，例如 xiaojiuwu/vrchat-toolbox">
+      </div>
+      <div class="set-field">
+        <span class="count">更新源 JSON</span>
+        <input id="upFeed" placeholder="https://.../version.json">
+      </div>
+      <div class="set-field">
+        <span class="count">下载页</span>
+        <input id="upPage" placeholder="https://...">
+      </div>
+      <div class="count" style="margin-top:8px">更新源格式：{"version":"0.2.0","page":"下载页","notes":"更新说明"}</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div id="upActions" style="display:flex;gap:8px;width:100%;justify-content:flex-end">
+        <button class="btn" id="btnSaveUp">保存源</button>
+        <button class="btn" id="btnCheckUp">检查</button>
+        <button class="btn primary" id="btnGoAsset">获取新版本</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-box" style="width:520px">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">设置</div>
+        <div class="modal-sub">启动动画</div>
+      </div>
+      <button class="btn" id="btnCloseSet">关闭</button>
+    </div>
+    <div class="modal-body">
+      <label class="set-row"><input type="checkbox" id="setSplashOn"> 显示启动动画</label>
+      <div class="set-field">
+        <span class="count">主标题</span>
+        <input id="setSplashTitle" placeholder="AVATAR FORGE">
+      </div>
+      <div class="set-field">
+        <span class="count">副标题</span>
+        <input id="setSplashSub" placeholder="工具箱">
+      </div>
+      <div class="set-field">
+        <span class="count">最短停留（毫秒）</span>
+        <input id="setSplashMs" placeholder="1200" style="width:120px">
+      </div>
+      <div class="set-field">
+        <span class="count">赞助页</span>
+        <input id="setSponsor" placeholder="https://afdian.com/a/你的ID">
+      </div>
+      <div class="set-field">
+        <span class="count">Unity 路径</span>
+        <input id="setUnityPath" readonly placeholder="未检测">
+        <button class="btn" id="btnUnityRepick">指定</button>
+      </div>
+      <div class="set-field">
+        <span class="count">主题</span>
+        <select class="cat-select" id="setTheme" style="margin:0;flex:1">
+          <option value="dark">夜间（黑）</option>
+          <option value="light">日间（白）</option>
+        </select>
+      </div>
+      <div class="set-field">
+        <span class="count">显示效果</span>
+        <select class="cat-select" id="setFx" style="margin:0;flex:1">
+          <option value="none">无效果</option>
+          <option value="frost">毛玻璃</option>
+          <option value="liquid">液态玻璃</option>
+        </select>
+      </div>
+      <div class="set-field">
+        <span class="count">启动视频</span>
+        <button class="btn" id="btnPickVideo">选视频（≤10 秒）</button>
+        <button class="btn" id="btnClearVideo">清除</button>
+      </div>
+      <div class="count" id="setVideoName" style="margin-top:6px"></div>
+      <div class="count" style="margin-top:10px">改完点保存，下次启动生效</div>
+    </div>
+    <div class="modal-foot">
+      <span class="count" id="setStatus"></span>
+      <button class="btn primary" id="btnSaveSet">保存</button>
+    </div>
+  </div>
+</div>
+<div id="changelogModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">更新说明</div>
+        <div class="modal-sub" id="clVersion"></div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn" id="btnCloseCl">关闭</button>
+      </div>
+    </div>
+    <div class="modal-body" id="clBody"></div>
+    <div class="modal-foot">
+      <label class="count"><input type="checkbox" id="clDontShow"> 以后不再自动弹出</label>
+      <button class="btn primary" id="btnClOk">知道了</button>
+    </div>
+  </div>
+</div>
+<div id="lightbox" class="lightbox hidden"><img id="lightboxImg" alt=""></div>
+<script src="app.js?v=1796281023"></script>
+</body>
+</html>
