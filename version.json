@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "page": "https://gitee.com/xiao-jiu-ya/vrchat-toolbox/releases",
-  "notes": "新建工程 + 离线包库 + 离线改模环境一键带入（SDK/MA/NDMF/lilToon/AAO/TTT/TTC）"
+  "notes": "离线改模环境内置进程序，首次启动自动释放，新建工程直接可用"
 }
