@@ -4,6 +4,8 @@
 
 界面用 WebView2 渲染，后端是 Python，打包成单文件 exe，不用装环境。
 
+当前版本：**v1.6.7**
+
 > 本项目由 **DeepSeek HARNESS 辅助开发**。
 
 ## 下载
@@ -12,8 +14,16 @@
 
 - **VRChatToolbox_Setup_xxx.exe**：安装版，会创建桌面和开始菜单快捷方式，能从「应用和功能」卸载
 - **VRChatToolbox_Portable_xxx.exe**：绿色版，双击直接用，不写注册表
+- **VRChatToolbox_vX_文件夹版.zip**：文件夹版，解压后运行里面的 `VRChatToolbox.exe`，启动更快（约 0.7 秒），推荐
+- **VRChatToolbox_vX_源码.zip**：完整源码
 
 > 没有数字签名，Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」。
+
+## 离线改模环境
+
+- 程序内置**仅 MIT 许可的社区包**（lilToon / Modular Avatar / NDMF / AAO / TTT / TTC，约 5 MB），首次启动自动释放到 `data\offline\packages`
+- **VRChat 官方 SDK**（`com.vrchat.base` / `com.vrchat.avatars`）不随程序分发，在「离线包」页面点一下即可从官方仓库下载最新版
+- 新建工程时勾选要用到的包，Unity 会自动解析依赖
 
 ## 有什么
 
@@ -67,6 +77,8 @@
 python selftest.py
 # 或打包后
 AvatarForge.exe --selftest
+```
+
 ## 许可
 
 MIT
